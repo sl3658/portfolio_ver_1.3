@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lina Sangeun Lee — Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Syne:wght@400;600;700;800&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --ice: #C8DFE6;
+            --sky: #6B9CAD;
+            --navy: #1E3A47;
+            --sand: #F2EBE0;
+            --blush: #D9BDB0;
+            --ink: #0D1F28;
+            --pearl: #FDFBF7;
+        }
+
+        @keyframes rotate {
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.6; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+        }
+
+        @keyframes slide-up {
+            from {
+                opacity: 0;
+                transform: translateY(60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slide-right {
+            from {
+                opacity: 0;
+                transform: translateX(-60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fade-in {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        body {
+            font-family: 'Syne', sans-serif;
+            background: var(--pearl);
+            color: var(--ink);
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.02) 2px, rgba(0,0,0,0.02) 4px),
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0,0,0,0.02) 2px, rgba(0,0,0,0.02) 4px);
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.4;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 2.5rem 4rem;
+            background: linear-gradient(135deg, var(--pearl) 0%, rgba(253, 251, 247, 0.95) 100%);
+            backdrop-filter: blur(20px);
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 85%);
+            border-bottom: 1px solid rgba(30, 58, 71, 0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .nav-brand {
+            font-family: 'EB Garamond', serif;
+            font-size: 0.95rem;
+            font-weight: 400;
+            font-style: italic;
+            letter-spacing: 0.05em;
+            color: var(--navy);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--navy);
+            text-decoration: none;
+            position: relative;
+            padding-bottom: 0.3rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--sky);
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            transform: translateX(-50%);
+        }
+
+        .nav-links a:hover {
+            color: var(--sky);
+        }
+
+        .nav-links a:hover::before {
+            width: 100%;
+        }
+
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 4rem;
+            overflow: hidden;
+        }
+
+        .hero-bg-shape {
+            position: absolute;
+            top: -20%;
+            right: -15%;
+            width: 70%;
+            height: 140%;
+            background: linear-gradient(165deg, var(--ice) 0%, var(--sky) 50%, var(--blush) 100%);
+            transform: rotate(-12deg);
+            z-index: 0;
+            opacity: 0;
+            animation: slide-right 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.5s forwards;
+        }
+
+        .hero-bg-shape::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 30px,
+                rgba(255, 255, 255, 0.1) 30px,
+                rgba(255, 255, 255, 0.1) 60px
+            );
+        }
+
+        .hero-bg-circle {
+            position: absolute;
+            top: 15%;
+            left: 60%;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(200, 223, 230, 0.6), transparent 60%);
+            animation: pulse 8s ease-in-out infinite;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 750px;
+            padding-top: 6rem;
+        }
+
+        .hero-label {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--sky);
+            margin-bottom: 2rem;
+            padding: 0.5rem 1.5rem;
+            background: rgba(107, 156, 173, 0.1);
+            border-left: 3px solid var(--sky);
+            opacity: 0;
+            animation: slide-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+        }
+
+        .hero h1 {
+            font-family: 'Spectral', serif;
+            font-size: clamp(4rem, 9vw, 8.5rem);
+            font-weight: 700;
+            line-height: 0.9;
+            letter-spacing: -0.03em;
+            margin-bottom: 2.5rem;
+            color: var(--ink);
+        }
+
+        .hero h1 .line1,
+        .hero h1 .line2,
+        .hero h1 .line3 {
+            display: block;
+            opacity: 0;
+        }
+
+        .hero h1 .line1 {
+            animation: slide-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
+        }
+
+        .hero h1 .line2 {
+            font-style: italic;
+            font-weight: 400;
+            color: var(--navy);
+            animation: slide-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards;
+            padding-left: 2rem;
+        }
+
+        .hero h1 .line3 {
+            animation: slide-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.8s forwards;
+        }
+
+        .hero-text {
+            font-size: 1.25rem;
+            line-height: 1.8;
+            color: var(--navy);
+            max-width: 550px;
+            margin-bottom: 3rem;
+            font-weight: 400;
+            opacity: 0;
+            animation: fade-in 1s ease 1s forwards;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1.5rem 3rem 1.5rem 3rem;
+            background: var(--navy);
+            color: var(--pearl);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.8rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            opacity: 0;
+            animation: slide-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) 1.2s forwards;
+        }
+
+        .hero-cta::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: var(--sky);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.6s ease;
+        }
+
+        .hero-cta:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        .hero-cta span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-cta svg {
+            position: relative;
+            z-index: 1;
+            transition: transform 0.3s ease;
+        }
+
+        .hero-cta:hover svg {
+            transform: translateX(5px);
+        }
+
+        /* HERO IMAGE STYLES */
+        .hero-visual {
+            position: absolute;
+            right: 8%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 400px;
+            height: 400px;
+            z-index: 5;
+            opacity: 0;
+            animation: fade-in 1s ease 1s forwards;
+        }
+
+        .hero-circle {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(13, 31, 40, 0.2);
+            position: relative;
+        }
+
+        .hero-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .projects {
+            padding: 12rem 4rem 8rem;
+            background: var(--sand);
+            position: relative;
+        }
+
+        .projects::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 200px;
+            background: linear-gradient(180deg, var(--pearl) 0%, var(--sand) 100%);
+        }
+
+        .section-intro {
+            max-width: 1600px;
+            margin: 0 auto 6rem;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 6rem;
+            align-items: end;
+        }
+
+        .section-number {
+            font-family: 'Spectral', serif;
+            font-size: 12rem;
+            font-weight: 700;
+            line-height: 1;
+            color: rgba(30, 58, 71, 0.08);
+            letter-spacing: -0.05em;
+        }
+
+        .section-content h2 {
+            font-family: 'Spectral', serif;
+            font-size: clamp(3rem, 5vw, 5.5rem);
+            font-weight: 700;
+            line-height: 1;
+            letter-spacing: -0.02em;
+            margin-bottom: 2rem;
+            color: var(--ink);
+        }
+
+        .section-content p {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: var(--navy);
+            max-width: 600px;
+        }
+
+        .project-list {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8rem;
+        }
+
+        .project {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 0;
+            position: relative;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .project:nth-child(even) {
+            grid-template-columns: 1fr 1.2fr;
+        }
+
+        .project-visual {
+            position: relative;
+            aspect-ratio: 4/3;
+            overflow: hidden;
+            transform: translateY(0);
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .project:nth-child(even) .project-visual {
+            order: 2;
+        }
+
+        /* PROJECT IMAGE STYLES */
+        .project-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .project-visual::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 40%, rgba(255,255,255,0.2), transparent 60%);
+            mix-blend-mode: overlay;
+            pointer-events: none;
+        }
+
+        .project:hover .project-visual {
+            transform: translateY(-20px);
+        }
+
+        .project-info {
+            padding: 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: white;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(13, 31, 40, 0.08);
+            transform: translateX(0);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .project:nth-child(even) .project-info {
+            order: 1;
+        }
+
+        .project:hover .project-info {
+            transform: translateX(20px);
+            box-shadow: 0 30px 80px rgba(13, 31, 40, 0.15);
+        }
+
+        .project:nth-child(even):hover .project-info {
+            transform: translateX(-20px);
+        }
+
+        .project-meta {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--sky);
+            margin-bottom: 1.5rem;
+        }
+
+        .project-title {
+            font-family: 'Spectral', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.01em;
+        }
+
+        .project-description {
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--navy);
+            margin-bottom: 2.5rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .tag {
+            padding: 0.5rem 1.2rem;
+            background: var(--sand);
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--navy);
+            border: 1px solid rgba(30, 58, 71, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .tag:hover {
+            background: var(--ice);
+            border-color: var(--sky);
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--navy);
+            transition: all 0.3s ease;
+        }
+
+        .project:hover .project-link {
+            color: var(--sky);
+            gap: 1.5rem;
+        }
+
+        .samples {
+            padding: 10rem 4rem;
+            background: var(--pearl);
+            position: relative;
+        }
+
+        .samples-grid {
+            max-width: 1600px;
+            margin: 6rem auto 0;
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 2rem;
+        }
+
+        .sample {
+            background: white;
+            padding: 2.5rem;
+            box-shadow: 0 10px 40px rgba(13, 31, 40, 0.06);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+        }
+
+        .sample::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border: 2px solid var(--sky);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .sample:hover::before {
+            opacity: 1;
+        }
+
+        .sample:hover {
+            transform: translateY(-10px) rotate(1deg);
+            box-shadow: 0 20px 60px rgba(13, 31, 40, 0.12);
+        }
+
+        .sample:nth-child(1) {
+            grid-column: span 5;
+            grid-row: span 2;
+        }
+
+        .sample:nth-child(2) {
+            grid-column: span 4;
+        }
+
+        .sample:nth-child(3) {
+            grid-column: span 3;
+        }
+
+        .sample:nth-child(4) {
+            grid-column: span 4;
+        }
+
+        .sample:nth-child(5) {
+            grid-column: span 3;
+        }
+
+        .sample:nth-child(6) {
+            grid-column: span 5;
+        }
+
+        /* SAMPLE IMAGE STYLES */
+        .sample-visual {
+            aspect-ratio: 4/3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.8rem;
+            position: relative;
+            overflow: hidden;
+            background: var(--sand);
+        }
+
+        .sample:nth-child(1) .sample-visual {
+            aspect-ratio: 3/2;
+        }
+
+        .sample-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .sample-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--ink);
+        }
+
+        .sample-caption {
+            font-size: 0.9rem;
+            color: var(--navy);
+            opacity: 0.8;
+        }
+
+        .about {
+            padding: 0;
+            background: var(--navy);
+            color: var(--pearl);
+            position: relative;
+        }
+
+        .about-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 100vh;
+        }
+
+        .about-left {
+            padding: 8rem 4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(135deg, var(--navy) 0%, var(--ink) 100%);
+        }
+
+        /* ABOUT IMAGE STYLES */
+        .about-visual {
+            width: 100%;
+            max-width: 500px;
+            aspect-ratio: 3/4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: var(--sky);
+        }
+
+        .about-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-right {
+            padding: 8rem 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .about-right h2 {
+            font-family: 'Spectral', serif;
+            font-size: clamp(3rem, 5vw, 5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 3rem;
+            letter-spacing: -0.02em;
+        }
+
+        .about-text {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: rgba(253, 251, 247, 0.85);
+            margin-bottom: 3.5rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        .skills {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+        }
+
+        .skill {
+            padding: 1.3rem 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .skill:hover {
+            background: rgba(107, 156, 173, 0.2);
+            border-color: var(--sky);
+            transform: translateX(5px);
+        }
+
+        .contact {
+            padding: 12rem 4rem;
+            background: var(--pearl);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            left: 50%;
+            width: 80%;
+            height: 80%;
+            background: radial-gradient(circle, var(--ice) 0%, transparent 60%);
+            transform: translateX(-50%);
+            opacity: 0.3;
+        }
+
+        .contact h2 {
+            font-family: 'Spectral', serif;
+            font-size: clamp(3.5rem, 8vw, 8rem);
+            font-weight: 700;
+            line-height: 1;
+            letter-spacing: -0.03em;
+            margin-bottom: 3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-text {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: var(--navy);
+            max-width: 700px;
+            margin: 0 auto 4rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .contact-buttons {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn {
+            padding: 1.5rem 3.5rem;
+            font-weight: 600;
+            font-size: 0.8rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: var(--navy);
+            color: var(--pearl);
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--sky);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .btn-primary:hover::before {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        .btn-primary span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--navy);
+            border: 2px solid var(--navy);
+        }
+
+        .btn-secondary:hover {
+            background: var(--navy);
+            color: var(--pearl);
+            transform: translateY(-3px);
+        }
+
+        footer {
+            padding: 4rem;
+            background: var(--ink);
+            color: rgba(253, 251, 247, 0.5);
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 1200px) {
+            .hero-visual {
+                position: relative;
+                right: auto;
+                top: auto;
+                transform: none;
+                margin: 3rem auto 0;
+            }
+
+            .section-intro {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .section-number {
+                font-size: 8rem;
+            }
+
+            .project {
+                grid-template-columns: 1fr !important;
+            }
+
+            .project-visual,
+            .project-info {
+                order: initial !important;
+            }
+
+            .samples-grid {
+                grid-template-columns: repeat(6, 1fr);
+            }
+
+            .sample:nth-child(1) {
+                grid-column: span 6;
+            }
+
+            .sample:nth-child(2),
+            .sample:nth-child(3),
+            .sample:nth-child(4) {
+                grid-column: span 3;
+            }
+
+            .sample:nth-child(5),
+            .sample:nth-child(6) {
+                grid-column: span 3;
+            }
+
+            .about-container {
+                grid-template-columns: 1fr;
+            }
+
+            .about-left {
+                min-height: 60vh;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 1.5rem 2rem;
+            }
+
+            .nav-links {
+                gap: 2rem;
+            }
+
+            .hero {
+                padding: 0 2rem;
+            }
+
+            .projects,
+            .samples,
+            .contact {
+                padding-left: 2rem;
+                padding-right: 2rem;
+            }
+
+            .about-left,
+            .about-right {
+                padding: 4rem 2rem;
+            }
+
+            .samples-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sample {
+                grid-column: span 1 !important;
+            }
+
+            .skills {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <div class="nav-brand">Lina Sangeun Lee</div>
+            <ul class="nav-links">
+                <li><a href="#work">Work</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-bg-shape"></div>
+        <div class="hero-bg-circle"></div>
+        <div class="hero-content">
+            <div class="hero-label">UX Designer & Researcher</div>
+            <h1>
+                <span class="line1">Design that</span>
+                <span class="line2">bridges</span>
+                <span class="line3">understanding</span>
+            </h1>
+            <p class="hero-text">
+                Creating meaningful experiences through research-driven insights, 
+                cultural awareness, and a deep commitment to solving real human problems.
+            </p>
+            <a href="#work" class="hero-cta">
+                <span>Explore Projects</span>
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
+        </div>
+        
+        <!-- 🖼️ HERO IMAGE - REPLACE HERE -->
+        <div class="hero-visual">
+            <div class="hero-circle">
+                <!-- OPTION 1: Add your profile photo -->
+                <!-- <img src="images/hero/profile.jpg" alt="Lina Sangeun Lee"> -->
+                
+                <!-- OPTION 2: Keep decorative monogram (current) -->
+                <div style="width: 100%; height: 100%; background: linear-gradient(135deg, var(--sky) 0%, var(--ice) 100%); display: flex; align-items: center; justify-content: center;">
+                    <div style="font-family: 'Spectral', serif; font-size: 10rem; font-weight: 700; font-style: italic; color: rgba(255, 255, 255, 0.25);">L</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="work" class="projects">
+        <div class="section-intro">
+            <div class="section-number">01</div>
+            <div class="section-content">
+                <h2>Selected Work</h2>
+                <p>
+                    Projects that demonstrate how research, empathy, and strategic thinking 
+                    come together to create solutions that genuinely serve users while 
+                    achieving business objectives.
+                </p>
+            </div>
+        </div>
+
+        <div class="project-list">
+            <!-- PROJECT 1 -->
+            <a href="persona-research-case-study.html" class="project">
+                <!-- 🖼️ PROJECT 1 IMAGE - REPLACE HERE -->
+                <div class="project-visual">
+                    <!-- OPTION 1: Add your project screenshot -->
+                    <!-- <img src="images/projects/persona-research.jpg" alt="Persona Research Project"> -->
+                    
+                    <!-- OPTION 2: Use one of your uploaded images -->
+                    <!-- <img src="images/samples/IMG_1149.PNG" alt="Grace Brinkly Typography"> -->
+                    
+                    <!-- OPTION 3: Keep decorative text (current) -->
+                    <div style="width: 100%; height: 100%; background: linear-gradient(135deg, var(--ice) 0%, var(--blush) 100%); display: flex; align-items: center; justify-content: center; font-family: 'EB Garamond', serif; font-size: 5rem; font-style: italic; color: rgba(255, 255, 255, 0.6); text-align: center; padding: 3rem; line-height: 1.2;">
+                        Grace<br>Brinkly
+                    </div>
+                </div>
+                <div class="project-info">
+                    <div class="project-meta">UX Research • 3 Months • Team of 5</div>
+                    <h3 class="project-title">Lingerie User Personas</h3>
+                    <p class="project-description">
+                        Led comprehensive persona research to identify key user segments 
+                        for THKIM, resulting in validated insights that secured funding 
+                        and informed product strategy.
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">User Research</span>
+                        <span class="tag">Interviews</span>
+                        <span class="tag">Persona Development</span>
+                        <span class="tag">Survey Design</span>
+                        <span class="tag">Business Strategy</span>
+                    </div>
+                    <div class="project-link">
+                        View Case Study
+                        <svg width="20" height="12" viewBox="0 0 20 12" fill="none">
+                            <path d="M0 6H18M18 6L13 1M18 6L13 11" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </div>
+                </div>
+            </a>
+
+            <!-- PROJECT 2 -->
+            <a href="#" class="project">
+                <!-- 🖼️ PROJECT 2 IMAGE - REPLACE HERE -->
+                <div class="project-visual">
+                    <!-- OPTION 1: Add your project screenshot -->
+                    <!-- <img src="images/projects/kittae-website.jpg" alt="KITTAE Website Redesign"> -->
+                    
+                    <!-- OPTION 2: Keep decorative text (current) -->
+                    <div style="width: 100%; height: 100%; background: linear-gradient(135deg, var(--sand) 0%, var(--ice) 100%); display: flex; align-items: center; justify-content: center; font-family: 'EB Garamond', serif; font-size: 5rem; font-style: italic; color: rgba(30, 58, 71, 0.4); text-align: center; padding: 3rem; line-height: 1.2;">
+                        Sage's<br>Rose
+                    </div>
+                </div>
+                <div class="project-info">
+                    <div class="project-meta">Website Design • 2 Months • Team of 4</div>
+                    <h3 class="project-title">KITTAE Redesign</h3>
+                    <p class="project-description">
+                        Modernized a 30-year legacy company's digital presence through 
+                        user testing and iterative design, streamlining navigation and 
+                        improving client engagement.
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">Website Design</span>
+                        <span class="tag">User Journey</span>
+                        <span class="tag">Usability Testing</span>
+                        <span class="tag">Information Architecture</span>
+                    </div>
+                    <div class="project-link">
+                        View Case Study
+                        <svg width="20" height="12" viewBox="0 0 20 12" fill="none">
+                            <path d="M0 6H18M18 6L13 1M18 6L13 11" stroke="currentColor" stroke-width="2"/>
+                        </svg>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <section class="samples">
+        <div class="section-intro">
+            <div class="section-number">02</div>
+            <div class="section-content">
+                <h2>Design Studies</h2>
+                <p>
+                    Visual explorations in typography, composition, and aesthetic systems 
+                    inspired by vintage design artifacts and cultural ephemera.
+                </p>
+            </div>
+        </div>
+
+        <div class="samples-grid">
+            <!-- 🖼️ SAMPLE 1 - REPLACE HERE -->
+            <div class="sample">
+                <div class="sample-visual">
+                    <!-- Add your image: -->
+                    <img src="images/samples/IMG_1149.PNG" alt="Grace Brinkly Typography" loading="lazy">
+                </div>
+                <h4 class="sample-title">Vintage Typography</h4>
+                <p class="sample-caption">Mid-century script exploration</p>
+            </div>
+
+            <!-- 🖼️ SAMPLE 2 - REPLACE HERE -->
+            <div class="sample">
+                <div class="sample-visual">
+                    <!-- Add your image: -->
+                    <img src="images/samples/IMG_1148.PNG" alt="Letterform Study" loading="lazy">
+                </div>
+                <h4 class="sample-title">Letterform Study</h4>
+                <p class="sample-caption">Geometric construction</p>
+            </div>
+
+            <!-- 🖼️ SAMPLE 3 - REPLACE HERE -->
+            <div class="sample">
+                <div class="sample-visual">
+                    <!-- Add your image: -->
+                    <img src="images/samples/IMG_1147.PNG" alt="Event Design" loading="lazy">
+                </div>
+                <h4 class="sample-title">Event Design</h4>
+                <p class="sample-caption">Playful celebrations</p>
+            </div>
+
+            <!-- 🖼️ SAMPLE 4 - REPLACE HERE -->
+            <div class="sample">
+                <div class="sample-visual">
+                    <!-- Add your image: -->
+                    <img src="images/samples/IMG_1146.PNG" alt="Vogue Magazine" loading="lazy">
+                </div>
+                <h4 class="sample-title">Editorial Heritage</h4>
+                <p class="sample-caption">Magazine cover study</p>
+            </div>
+
+            <!-- 🖼️ SAMPLE 5 - REPLACE HERE -->
+            <div class="sample">
+                <div class="sample-visual">
+                    <!-- Add your image: -->
+                    <img src="images/samples/IMG_1145.PNG" alt="Sage's Rose" loading="lazy">
+                </div>
+                <h4 class="sample-title">Script Typography</h4>
+                <p class="sample-caption">Elegant lettering</p>
+            </div>
+
+            <!-- 🖼️ SAMPLE 6 - REPLACE HERE -->
+            <div class="sample">
+                <div class="sample-visual">
+                    <!-- Add your image: -->
+                    <img src="images/samples/IMG_1144.PNG" alt="Blanch's" loading="lazy">
+                </div>
+                <h4 class="sample-title">Brand Identity</h4>
+                <p class="sample-caption">Hand-drawn script</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="about-container">
+            <div class="about-left">
+                <!-- 🖼️ ABOUT IMAGE - REPLACE HERE -->
+                <div class="about-visual">
+                    <!-- OPTION 1: Add your photo -->
+                    <!-- <img src="images/about/profile.jpg" alt="Lina Sangeun Lee"> -->
+                    
+                    <!-- OPTION 2: Keep decorative monogram (current) -->
+                    <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-family: 'Spectral', serif; font-size: 10rem; font-weight: 700; font-style: italic; color: rgba(255, 255, 255, 0.25); background: linear-gradient(135deg, var(--sky) 0%, var(--ice) 100%);">
+                        LSL
+                    </div>
+                </div>
+            </div>
+            <div class="about-right">
+                <h2>About Me</h2>
+                <div class="about-text">
+                    <p>
+                        I'm Lina Sangeun Lee, a UX designer and researcher passionate about 
+                        creating meaningful digital experiences. I bring a unique combination 
+                        of design expertise, cultural insight, and strategic thinking.
+                    </p>
+                    <p>
+                        Through persona development, user research, and interface design, 
+                        I've learned that transformative solutions emerge from truly 
+                        understanding the people we design for.
+                    </p>
+                    <p>
+                        My approach combines thorough research, empathy-driven design, and 
+                        data-informed decision making to create products that genuinely serve 
+                        user needs while achieving business goals.
+                    </p>
+                </div>
+                <div class="skills">
+                    <div class="skill">User Research</div>
+                    <div class="skill">Persona Development</div>
+                    <div class="skill">User Interviews</div>
+                    <div class="skill">Journey Mapping</div>
+                    <div class="skill">Usability Testing</div>
+                    <div class="skill">Interface Design</div>
+                    <div class="skill">Information Architecture</div>
+                    <div class="skill">Strategic Communication</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2>Let's create<br>together</h2>
+        <p class="contact-text">
+            I'm always interested in new opportunities, collaborations, and 
+            conversations about design, research, and meaningful problem-solving.
+        </p>
+        <div class="contact-buttons">
+            <a href="mailto:your.email@example.com" class="btn btn-primary">
+                <span>Get in Touch</span>
+            </a>
+            <a href="https://linkedin.com/in/yourprofile" target="_blank" class="btn btn-secondary">LinkedIn</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Lina Sangeun Lee — Thoughtfully designed with intention</p>
+    </footer>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section-intro, .project, .sample').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(40px)';
+            el.style.transition = 'all 0.8s cubic-bezier(0.16, 1, 0.3, 1)';
+            observer.observe(el);
+        });
+    </script>
+
+</body>
+</html>
