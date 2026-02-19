@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lingerie User Personas Case Study | Lina Sangeun Lee</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --blush: #E8B4A0;
+            --coral: #D9A696;
+            --peach: #F5E8E4;
+            --rose: #C88B7A;
+            --charcoal: #1A1A1A;
+            --slate: #5A5A5A;
+            --cream: #FFFBF8;
+            --beige: #F0E5DC;
+        }
+
+        body {
+            font-family: 'DM Mono', monospace;
+            background: var(--cream);
+            color: var(--charcoal);
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 2.5rem 5%;
+            background: rgba(255, 251, 248, 0.95);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(26, 26, 26, 0.06);
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            font-style: italic;
+            text-decoration: none;
+            color: var(--charcoal);
+        }
+
+        .nav-back {
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--terracotta);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-back:hover {
+            color: var(--deep-terracotta);
+        }
+
+        /* Hero */
+        .hero {
+            padding: 12rem 5% 8rem;
+            background: linear-gradient(165deg, var(--peach) 0%, var(--cream) 100%);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.6rem 1.4rem;
+            background: rgba(232, 180, 160, 0.15);
+            border: 1px solid rgba(232, 180, 160, 0.3);
+            font-size: 0.65rem;
+            font-weight: 400;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--rose);
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(3.5rem, 7vw, 6rem);
+            font-weight: 700;
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            margin-bottom: 2.5rem;
+            max-width: 900px;
+        }
+
+        .hero-intro {
+            font-size: 1.25rem;
+            line-height: 1.8;
+            color: var(--slate);
+            max-width: 720px;
+            margin-bottom: 4rem;
+            font-weight: 300;
+        }
+
+        /* Meta Grid */
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            padding: 3rem 0;
+            border-top: 1px solid rgba(26, 26, 26, 0.1);
+        }
+
+        .meta-item h4 {
+            font-size: 0.65rem;
+            font-weight: 400;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--rose);
+            margin-bottom: 0.8rem;
+        }
+
+        .meta-item p {
+            font-size: 1.05rem;
+            font-weight: 400;
+            color: var(--charcoal);
+        }
+
+        /* Content */
+        .content {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 6rem 5%;
+        }
+
+        .section {
+            margin-bottom: 8rem;
+        }
+
+        .section-label {
+            font-size: 0.65rem;
+            font-weight: 400;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--rose);
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            margin-bottom: 2rem;
+        }
+
+        .body-text {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: var(--slate);
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .body-text strong {
+            color: var(--charcoal);
+            font-weight: 500;
+        }
+
+        /* Callout Box */
+        .callout {
+            background: white;
+            border-left: 3px solid var(--blush);
+            padding: 2.5rem;
+            margin: 3rem 0;
+            box-shadow: 0 4px 20px rgba(26, 26, 26, 0.04);
+        }
+
+        .callout h3 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .callout p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--slate);
+            font-weight: 300;
+        }
+
+        /* Image Showcase */
+        .image-full {
+            margin: 4rem 0;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 10px 50px rgba(26, 26, 26, 0.08);
+        }
+
+        .image-full img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .image-caption {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--slate);
+            margin-top: 1.2rem;
+            font-weight: 300;
+        }
+
+        /* Process Grid */
+        .process-grid {
+            display: grid;
+            gap: 4rem;
+            margin: 4rem 0;
+        }
+
+        .process-step {
+            display: grid;
+            grid-template-columns: 80px 1fr;
+            gap: 2rem;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--blush);
+            color: white;
+            font-family: 'Fraunces', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            border-radius: 50%;
+        }
+
+        .step-content h3 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .step-content p {
+            font-size: 1.05rem;
+            line-height: 1.85;
+            color: var(--slate);
+            font-weight: 300;
+        }
+
+        /* Key Insights */
+        .insights-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin: 4rem 0;
+        }
+
+        .insight-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 4px;
+            box-shadow: 0 4px 20px rgba(26, 26, 26, 0.04);
+            border-top: 3px solid var(--blush);
+        }
+
+        .insight-card h4 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--charcoal);
+        }
+
+        .insight-card p {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--slate);
+            font-weight: 300;
+        }
+
+        /* Impact Stats */
+        .impact-banner {
+            background: var(--charcoal);
+            color: var(--cream);
+            padding: 6rem 4rem;
+            border-radius: 4px;
+            margin: 6rem 0;
+            text-align: center;
+        }
+
+        .impact-banner h3 {
+            font-family: 'Fraunces', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 4rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 4rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .stat {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .stat-number {
+            font-family: 'Fraunces', serif;
+            font-size: 4.5rem;
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 1rem;
+            color: var(--blush);
+        }
+
+        .stat-label {
+            font-size: 1.05rem;
+            opacity: 0.85;
+            font-weight: 300;
+        }
+
+        /* Learnings */
+        .learnings {
+            background: white;
+            padding: 4rem;
+            border-radius: 4px;
+            margin: 6rem 0;
+        }
+
+        .learnings h3 {
+            font-family: 'Fraunces', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+        }
+
+        .learning-item {
+            margin-bottom: 3rem;
+        }
+
+        .learning-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .learning-item h4 {
+            font-family: 'Fraunces', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--rose);
+            margin-bottom: 1rem;
+        }
+
+        .learning-item p {
+            font-size: 1.05rem;
+            line-height: 1.85;
+            color: var(--slate);
+            font-weight: 300;
+        }
+
+        /* Next Project */
+        .next-project {
+            text-align: center;
+            padding: 6rem 2rem;
+            background: linear-gradient(165deg, var(--peach) 0%, var(--cream) 100%);
+            border-radius: 4px;
+            margin: 6rem 0;
+        }
+
+        .next-project-label {
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--slate);
+            margin-bottom: 1rem;
+        }
+
+        .next-project h3 {
+            font-family: 'Fraunces', serif;
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+        }
+
+        .next-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.4rem 3rem;
+            background: var(--blush);
+            color: white;
+            text-decoration: none;
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            transition: all 0.3s;
+        }
+
+        .next-link:hover {
+            background: var(--rose);
+            gap: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 5%;
+            text-align: center;
+            color: var(--slate);
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                padding: 10rem 4% 6rem;
+            }
+
+            .content {
+                padding: 4rem 4%;
+            }
+
+            .process-step {
+                grid-template-columns: 1fr;
+            }
+
+            .step-number {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+
+            .insights-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .impact-banner {
+                padding: 4rem 2rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-inner">
+            <a href="index.html" class="logo">Lina Sangeun Lee</a>
+            <a href="index.html#work" class="nav-back">← Back</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="badge">SHIPPED</div>
+        <h1>Lingerie User Personas</h1>
+        <p class="hero-intro">
+            Defining target clientele through comprehensive research to secure funding and inform product strategy at THKIM.
+        </p>
+
+        <div class="meta-grid">
+            <div class="meta-item">
+                <h4>Product</h4>
+                <p>THKIM Lingerie Brand</p>
+            </div>
+            <div class="meta-item">
+                <h4>Skills</h4>
+                <p>User research<br>Persona development<br>Survey design<br>User interviews</p>
+            </div>
+            <div class="meta-item">
+                <h4>My Role</h4>
+                <p>UX Researcher</p>
+            </div>
+            <div class="meta-item">
+                <h4>Timeline</h4>
+                <p>Q1 2024 (3 months)</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="content">
+
+        <section class="section">
+            <div class="section-label">CONTEXT</div>
+            <h2 class="section-title">How can we make lingerie better?</h2>
+            <p class="body-text">
+                The THKIM design team knew that lingerie is used by women worldwide, but we lacked a specific definition of our target clientele. Without clear personas, we couldn't effectively design products that truly resonated with our users' needs and preferences.
+            </p>
+
+            <div class="callout">
+                <h3>Project Goal</h3>
+                <p>
+                    Design and execute a comprehensive research program that will identify and develop five key personas to create a compelling business proposal and inform product development.
+                </p>
+            </div>
+
+            <p class="body-text">
+                <strong>Key Metrics:</strong> Significantly increase stakeholder confidence and secure funding through validated, data-driven insights about our target audience.
+            </p>
+        </section>
+
+        <section class="section">
+            <div class="section-label">WHAT WE LEARNED</div>
+            <h2 class="section-title">Understanding our users requires systematic research</h2>
+            <p class="body-text">
+                We interviewed 20+ users to better understand their needs, preferences, and pain points. We realized that assumptions about lingerie preferences are often wrong—real user needs are nuanced and driven by lifestyle, body changes, and emotional factors.
+            </p>
+
+            <h3 style="font-family: 'Fraunces', serif; font-size: 1.8rem; font-weight: 600; margin: 3rem 0 2rem;">Major Issues</h3>
+
+            <div class="insights-grid">
+                <div class="insight-card">
+                    <h4>Low Awareness</h4>
+                    <p>
+                        Most potential customers aren't aware of what differentiates quality lingerie from fast fashion alternatives.
+                    </p>
+                </div>
+                <div class="insight-card">
+                    <h4>Diverse Needs</h4>
+                    <p>
+                        User needs ranged from everyday comfort to confidence-building and special occasions—one-size-fits-all doesn't work.
+                    </p>
+                </div>
+                <div class="insight-card">
+                    <h4>Limited Data</h4>
+                    <p>
+                        Without personas, we had very limited visibility into who our customers actually are and what drives their decisions.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-label">PROCESS</div>
+            <h2 class="section-title">Building understanding through data</h2>
+
+            <div class="process-grid">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Survey Design</h3>
+                        <p>
+                            We developed comprehensive surveys targeting key demographic segments. The surveys gathered both quantitative data (preferences, frequencies, ratings) and qualitative insights about user experiences and motivations.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="image-full">
+                    <img src="thkim_suvay_design.png" alt="Survey question about bra silhouettes">
+                </div>
+                <p class="image-caption">Survey exploring user preferences for bra silhouettes and styles</p>
+
+                <div class="image-full">
+                    <img src="thkim_survay_design_2.png" alt="Survey question about fabric preferences">
+                </div>
+                <p class="image-caption">Understanding fabric preferences and priority features</p>
+
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>User Interviews</h3>
+                        <p>
+                            To complement our survey data, we conducted both in-person and virtual interviews with participants across our key demographics. These qualitative sessions allowed us to dive deeper into user motivations and understand the nuanced context behind purchasing decisions.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Persona Development</h3>
+                        <p>
+                            After collecting data, we systematically analyzed patterns and identified distinct user segments based on lifestyle, values, purchasing behaviors, and product expectations. We created detailed persona profiles that brought our users to life.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="image-full">
+                <img src="thkim_shelby_sharp_persona.png" alt="Shelby Sharp persona page 1">
+            </div>
+            <p class="image-caption">Shelby Sharp: The Calm, Collected Lawyer — Demographics and lifestyle</p>
+
+            <div class="image-full">
+                <img src="thkim_shelby_page_2_persona.png" alt="Shelby Sharp persona page 2">
+            </div>
+            <p class="image-caption">Research insights, purchasing behaviors, and key value points</p>
+
+            <div class="image-full">
+                <img src="from_data_collected_improved_personas.png" alt="All five personas">
+            </div>
+            <p class="image-caption">All five personas developed from research: CiCi, Maddie, Ashlyn, Jessie, and Sam</p>
+        </section>
+
+        <section class="section">
+            <div class="impact-banner">
+                <h3>Impact</h3>
+                <p style="font-size: 1.1rem; margin-bottom: 4rem; opacity: 0.85;">Within 3 months of presenting these personas:</p>
+                <div class="stats-grid">
+                    <div class="stat">
+                        <div class="stat-number">5</div>
+                        <div class="stat-label">Validated Personas</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">✓</div>
+                        <div class="stat-label">Funding Secured</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Stakeholder Buy-in</div>
+                    </div>
+                </div>
+            </div>
+
+            <p class="body-text">
+                Through persona interviews and user journeys, we successfully developed our business proposal, leading to the retention of funding. This hands-on approach demonstrated how transformative UX research is in aligning products with real user needs.
+            </p>
+        </section>
+
+        <section class="section">
+            <div class="learnings">
+                <h3>Key Learnings</h3>
+
+                <div class="learning-item">
+                    <h4>What Worked Well</h4>
+                    <p>
+                        The iterative approach to persona development proved invaluable. Starting with hypotheses and refining through multiple rounds of research ensured our final personas were grounded in reality rather than assumptions. The combination of quantitative surveys and qualitative interviews gave us both breadth and depth of understanding.
+                    </p>
+                </div>
+
+                <div class="learning-item">
+                    <h4>Challenges Overcome</h4>
+                    <p>
+                        Initially, recruiting diverse participants across all demographics proved challenging. We adapted by leveraging both in-person and virtual interview formats, which actually enriched our research by including perspectives from different geographic locations.
+                    </p>
+                </div>
+
+                <div class="learning-item">
+                    <h4>Key Takeaway</h4>
+                    <p>
+                        This project reinforced that investing time in thorough user research fundamentally transforms design outcomes. The personas we created weren't just documentation—they became living guides that influenced every subsequent design decision and proved their value by securing stakeholder confidence and funding.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <div class="next-project">
+            <div class="next-project-label">NEXT PROJECT</div>
+            <h3>KITTAE Website Redesign</h3>
+            <p style="font-size: 1.05rem; color: var(--slate); margin-bottom: 2rem;">Modernizing a 30-year legacy company through user-centered design</p>
+            <a href="kittae-case-study.html" class="next-link">
+                View Project
+                <svg width="18" height="12" viewBox="0 0 18 12" fill="none">
+                    <path d="M0 6H16M16 6L11 1M16 6L11 11" stroke="currentColor" stroke-width="2"/>
+                </svg>
+            </a>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© 2026 Lina Sangeun Lee • UX Designer & Researcher</p>
+    </footer>
+
+</body>
+</html>
